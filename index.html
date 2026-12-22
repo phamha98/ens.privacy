@@ -1,107 +1,485 @@
-<!DOCTYPE html>
-<html lang='en'>
-
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset='UTF-8'>
-    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
-    <meta name='viewport' content='width=device-width, initial-scale=1.0'>
-    <link rel="icon" href="https://w.ladicdn.com/5f894347cf7c1706e949fc45/logo-jpg-20230922031534-0zq7h.jpg" />
-    <title>ANBI Privacy Policy</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="How EN Speech for iOS handles text, scans, voice samples, translations and sign-in data, and how to remove your data. Chính sách quyền riêng tư của EN Speech.">
+  <title>Privacy Policy · EN Speech</title>
+  <script>
+    function pageLanguage() {
+      const match = location.hash.match(/^#(en|vi)(?:-|$)/);
+      return match ? match[1] : (/^vi\b/i.test(navigator.language) ? 'vi' : 'en');
+    }
+    document.documentElement.lang = pageLanguage();
+    document.documentElement.classList.add('js');
+  </script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #fcfdfb;
+      --ink: #14372d;
+      --body: #364c45;
+      --muted: #536d63;
+      --line: #dae5de;
+      --accent: #126348;
+      --soft: #eaf5ed;
+      --banner: #e7f4ea;
+      --wave: #4ca67d;
+      --logo: #194738;
+      --mint: #96e3b9;
+      --button-text: #fff;
+      --header: 78px;
+      font: 100%/1.68 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--body);
+      -webkit-text-size-adjust: 100%;
+      scroll-padding-top: calc(var(--header) + 1rem);
+    }
+    * { box-sizing: border-box }
+    body, h1, h2, p, ol, ul { margin: 0 }
+    a { color: var(--accent); text-underline-offset: .18em }
+    a:hover { text-decoration-thickness: 2px }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px }
+    strong, h1, h2 { color: var(--ink) }
+    svg, img { display: block; flex-shrink: 0 }
+    html.js[lang="en"] article[lang="vi"], html.js[lang="vi"] article[lang="en"] { display: none }
+    .wrap { width: min(1060px, 89%); margin-inline: auto }
+    header {
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      border-bottom: 1px solid var(--line);
+    }
+    .bar, .brand, .languages, .date, .banner-inner, .end, .top {
+      display: flex;
+      align-items: center;
+    }
+    .bar, .banner-inner, .end { justify-content: space-between }
+    .bar { min-height: var(--header); gap: 12px; flex-wrap: wrap; padding-block: 6px }
+    .brand { line-height: 1.3; gap: 11px; font-size: 1.25rem; font-weight: 700; letter-spacing: -.022em; color: var(--ink) }
+    .brand img { width: 40px; height: 40px; border-radius: 10px }
+    .languages { padding: 3px; border: 1px solid var(--line); border-radius: 99px }
+    .languages a {
+      padding: 7px 15px;
+      border-radius: 99px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .875rem;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+    .languages a:hover { color: var(--ink); background: var(--soft) }
+    .languages a[aria-current="true"] {
+      color: var(--button-text);
+      background: var(--accent);
+    }
+    .banner { background: var(--banner); border-bottom: 1px solid var(--line) }
+    .banner-inner { gap: 2rem; padding-block: clamp(2.5rem, 5vw, 4.25rem) }
+    .intro { max-width: 42rem }
+    h1 { font-size: clamp(2.6rem, 4.8vw, 3.9rem); letter-spacing: -.029em; line-height: 1.16; text-wrap: balance }
+    [lang="vi"] h1 { font-size: clamp(2.15rem, 4.1vw, 3.35rem) }
+    .intro p { margin-top: 1rem; font-size: 1.125rem; line-height: 1.6; max-width: 38rem }
+    .date { margin-top: 1.45rem; font-size: .9rem; color: var(--muted); gap: 8px }
+    .art { width: 32%; max-width: 348px; height: auto; color: var(--wave) }
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(220px, 26%) minmax(0, 1fr);
+      gap: clamp(2.25rem, 7vw, 6.25rem);
+      align-items: start;
+      padding-block: clamp(2.5rem, 5vw, 4rem);
+    }
+    .toc {
+      position: sticky;
+      top: calc(var(--header) + 2rem);
+      max-height: calc(100vh - var(--header) - 3rem);
+      overflow: auto;
+      padding: 5px;
+      margin: -5px;
+    }
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .095em;
+      padding: 6px 0;
+      cursor: pointer;
+      list-style: none;
+    }
+    summary::-webkit-details-marker { display: none }
+    details[open] summary svg { transform: rotate(180deg) }
+    .toc ol { list-style: none; padding: 0; margin-top: .875rem }
+    .toc a {
+      display: flex;
+      gap: .875rem;
+      align-items: baseline;
+      color: var(--muted);
+      border-inline-start: 2px solid var(--line);
+      font-size: .94rem;
+      line-height: 1.5;
+      padding: .68rem .55rem .68rem 1rem;
+      text-decoration: none;
+    }
+    .toc a span { font-size: .79rem; font-variant-numeric: tabular-nums }
+    .toc a:hover { color: var(--accent); background: var(--soft) }
+    .toc a[aria-current] {
+      color: var(--accent);
+      border-color: currentColor;
+      background: var(--soft);
+      font-weight: 650;
+    }
+    .policy { min-width: 0; overflow-wrap: anywhere }
+    section + section, .end { margin-top: 2.3rem; padding-top: 2.25rem; border-top: 1px solid var(--line) }
+    h2 { font-size: clamp(1.45rem, 2.4vw, 1.8rem); line-height: 1.28; letter-spacing: -.017em; text-wrap: balance }
+    section p, section ul { margin-top: .9rem }
+    section ul { padding-left: 1.28rem }
+    section li { padding-left: .22rem }
+    section li + li { margin-top: .75rem }
+    li::marker { color: var(--accent) }
+    .note {
+      padding: .95rem 1.15rem;
+      border-left: 3px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      background: var(--soft);
+    }
+    .end { font-size: .9rem; gap: 1rem; color: var(--muted); flex-wrap: wrap; padding-top: 1.5rem }
+    .top { gap: .45rem; font-weight: 600; text-decoration: none }
+    .top:hover { text-decoration: underline }
+    @media (max-width: 860px) {
+      :root { --header: 68px }
+      .wrap { width: min(90%, 690px) }
+      .layout { display: block; padding-block: 1.35rem 2.25rem }
+      .toc { position: static; max-height: none; margin-bottom: 1.7rem; overflow: visible }
+      details { border: 1px solid var(--line); border-radius: 12px; padding: .5rem 1rem }
+      .toc ol { margin-block: .4rem .5rem }
+      .art { width: 24% }
+      .banner-inner { gap: 1.25rem }
+      .intro p { font-size: 1.05rem }
+    }
+    @media (max-width: 640px) {
+      :root { --header: 64px }
+      .wrap { width: calc(100% - 40px) }
+      .brand { font-size: 1.08rem; gap: 8px }
+      .brand img { width: 34px; height: 34px; border-radius: 9px }
+      .languages a { padding: 7px 10px; font-size: .81rem }
+      .art { display: none }
+      .banner-inner { padding-block: 2.1rem }
+      .intro p { margin-top: .85rem; font-size: 1rem }
+      .date { margin-top: 1.15rem; font-size: .85rem }
+      section + section { margin-top: 1.8rem; padding-top: 1.8rem }
+    }
+    @media (max-width: 360px) {
+      .brand img { display: none }
+      .languages a { padding-inline: .45rem }
+      .wrap { width: calc(100% - 32px) }
+      h1 { font-size: 2.1rem }
+      [lang="vi"] h1 { font-size: 1.85rem }
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1e19;
+        --ink: #ecf8ef;
+        --body: #cfdfd6;
+        --muted: #a9c3b7;
+        --line: #324e43;
+        --soft: #1b382e;
+        --banner: #152f27;
+        --accent: #90e1b7;
+        --button-text: #133b2f;
+        --wave: #7ad9a4;
+        --logo: #a0eac1;
+        --mint: #153c31;
+      }
+    }
+    @media print {
+      :root { color-scheme: light; --bg: white; --ink: black; --body: #222; --muted: #444; --accent: #14372d }
+      header, .toc, .art, .end { display: none }
+      .banner { background: none }
+      .layout { display: block }
+      .wrap { width: 100% }
+      .banner-inner, .layout { padding: 1rem 0 }
+      h2 { break-after: avoid }
+      p, li { break-inside: avoid }
+    }
+  </style>
 </head>
-
 <body>
-    <div style="width: 80%;margin: auto;">
-        <div>
-            <h1 class="text-3xl text-center mt-12" style="text-align: center;">
-                <font style="vertical-align: inherit  ">
-                    <font style="vertical-align: inherit;">ANBI Privacy Policy</font>
-                </font>
-            </h1>
-        </div>
-        <h2>Privacy Policy</h2>
-        <p>Anan company built the Anbi app as a free app. This SERVICE is provided by ANAN TECHNOLOGY AND DEVELOPMENT
-            JOINT STOCK COMPANY at no cost and is intended for use as is.</p>
-        <p>This page is used to inform website visitors regarding our policies with the collection, use, and
-            disclosure of Personal Information if anyone decided to use our Service.</p>
-        <p>If you choose to use our Service, then you agree to the collection and use of information in
-            relation with this policy. The Personal Information that We collect are used for providing and
-            improving the Service. We will not use or share your information with anyone except as described
-            in this Privacy Policy.</p>
-        <p>The terms used in this Privacy Policy have the same meanings as in our Terms and Conditions,
-            which is accessible at Anbi, unless otherwise defined in this Privacy Policy.</p>
-
-        <p><strong>Information Collection and Use</strong></p>
-        <p>For a better experience while using our Service, We may require you to provide us with certain
-            personally identifiable information, including but not limited to [add whatever else you collect here, e.g.
-            users name | address | location | pictures].
-            The information that We request is [retained on your device and is not
-            collected by us in any way]|[will be retained by us and used as described in this privacy policy.</p>
-        <p>The app does use third party services that may collect information used to identify you. [You can mention
-            Google
-            services here and link to Google's privacy policy if you want].
-
-        <p><strong>Log Data</strong></p>
-        <p>We want to inform you that whenever you use our Service, in case of an error in the app We
-            collect
-            data and information (through third party products) on your phone called Log Data. This Log Data
-            may include information such as your devices’s Internet Protocol (“IP”) address, device name,
-            operating system version, configuration of the app when utilising our Service, the time and date
-            of your use of the Service, and other statistics.</p>
-
-        <p><strong>Cookies</strong></p>
-        <p>Cookies are files with small amount of data that is commonly used an anonymous unique identifier.
-            These are sent to your browser from the website that you visit and are stored on your devices’s
-            internal memory.</p>
-        <p> Check if this is true for your app, if unsure, just assume that you do use cookies and modify this next
-            line This Services does not uses these “cookies” explicitly. However, the app may use third party code
-            and libraries that use “cookies” to collection information and to improve their services. You
-            have the option to either accept or refuse these cookies, and know when a cookie is being sent
-            to your device. If you choose to refuse our cookies, you may not be able to use some portions of
-            this Service.</p>
-
-        <!-- <p><strong>Service Providers</strong></p>
-        <p>We may employ third-party companies and individuals due to the following reasons:</p>
-        <ul>
-            <li>To facilitate our Service;</li>
-            <li>To provide the Service on our behalf;</li>
-            <li>To perform Service-related services; or</li>
-            <li>To assist us in analyzing how our Service is used.</li>
-        </ul>
-        <p>We want to inform users of this Service that these third parties have access to your Personal
-            Information. The reason is to perform the tasks assigned to them on our behalf. However, they
-            are obligated not to disclose or use the information for any other purpose.</p>
-        -->
-        <p><strong>Security</strong></p>
-        <p>We value your trust in providing us your Personal Information, thus we are striving to use
-            commercially acceptable means of protecting it. But remember that no method of transmission over
-            the internet, or method of electronic storage is 100% secure and reliable, and We cannot
-            guarantee its absolute security.</p>
-
-        <p><strong>Links to Other Sites</strong></p>
-        <p>This Service may contain links to other sites. If you click on a third-party link, you will be
-            directed to that site. Note that these external sites are not operated by us. Therefore, I
-            strongly advise you to review the Privacy Policy of these websites. I have no control over, and
-            assume no responsibility for the content, privacy policies, or practices of any third-party
-            sites or services.</p>
-
-        <p><strong>Children’s Privacy</strong></p>
-        <p>This Services do not address anyone under the age of 13. We do not knowingly collect personal
-            identifiable information from children under 13. In the case We discover that a child under 13
-            has provided us with personal information, We immediately delete this from our servers. If you
-            are a parent or guardian and you are aware that your child has provided us with personal
-            information, please contact us so that We will be able to do necessary actions.</p>
-
-        <p><strong>Changes to This Privacy Policy</strong></p>
-        <p>We may update our Privacy Policy from time to time. Thus, you are advised to review this page
-            periodically for any changes. We will notify you of any changes by posting the new Privacy Policy
-            on this page. These changes are effective immediately, after they are posted on this page.</p>
-
-        <p><strong>Contact Us</strong></p>
-        <p>If you have any questions or suggestions about our Privacy Policy, do not hesitate to contact
-            us.</p>
-        <p>More information about us at <a href="https://www.robotanan.com/"
-                target="_blank">https://www.robotanan.com</a>.</p>
+  <header>
+    <div class="wrap bar">
+      <div class="brand">
+        <img src="data:image/png;base64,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/ulUfnXdUJBslgARhI6uzskrl9waCIAXsX+McFgCRBB2dyoPv37Q3tXZ1fNfjAYAf2Hli6XpT6f+fevfDAUCABLVALYEAPDXZq/d/ufpf/rhP34wFATCEiCC093b40lhALz247Kf659MecovofENAMH5961/e/j1g5a2VFQCRgMgWHvLfiz6RwBAEJ5tCVh+sLuz+18zvUf+xr2wAMJS2a788/Q/WfZDsCwBImjuDgQQmvzq+s2r0y78IwAgaKMTp09NjBkHgGSrbFcWbswvzuYMBQJAAICvAgASzoV/EADwE06eyZ4cf0cGACSJC/8gAOBlotn/6MTYUHbEUAAkwNryg7lrt1z4BwEAP6NvePDMhbO+CgBoXtGk/+bV6fzquqEAAQD7NTpxeig7LAMAmktlu7I4d++ruVz0G6MBAgBejRVBAM1lJbc8d+2WqT8IAJABAAmXX12/e2Pemh8QAFA16YHMh1cuGQcAU39oakcMAez/A8YgAMSKnb4gAACAUKb+CzPzK7klQwECAABIMgt+QAAAAKb+gAAAABKhsl15+PWDldySqT8IAAAg4VN/j/QCAQAAJJ/VPiAAAIDk29worC0/cMkfBAAAkGTRdP+be0vR1N8lfxAAAIB5PyAAAICmtbfOJ7+2bt4PAgAASKbKduXHGf+3a1/f3yqWDAgIAAAggZP+Jz9e7N98VHCxHwQAAJBAW8XSd2vrm/nH+eivGwUDAgIAAEiOynZl62kpmuhHM/7NR4UnGwW37wQBAAAkxFax9HijsLtTiab75R/n/VbzgwAAAJpMZbvy/c6zy/aVncruduXZX/d+be+Wi6Xob7f++FdjBQIAIGiLs7mFG/MWPAAgAAASrlws3bw67a4mAAgAgISrbFcW5+59NZdz4R8AAQCQcPnV9ZtXp8tWQgMgAACSrbJdWbgxvzibMxQACACAhLPZFwABABAEm30BEAAAQbDZFwABABAKm30BEAAAQbDZFwABABAKm30BEAAAQbDZFwABABAEm30BEAAAobDZFwABABAEm30BEAAAobDZFwABABAEm30BQAAAQbDZFwAEABAKm30BQAAAQbDZFwAEABAKm30BQAAAQbDZFwAEABAEm30BQAAAobDZFwAEABAEm30BQAAAobDZFwAEABAEm30BQAAAQbDZFwAEABAKm30BQAAAQbDZFwAEABAKm30BQAAAQbDZFwAEABAEm30BQAAAobDZFwAEABAEm30BQAAAobDZFwAEABAEm30BQAAAQbDZFwAEABAKm30BQAAAQbDZFwAEABAKm30BQAAAQbDZFwAEABAEm30BQAAAobDZFwAEABAEm30BQAAAobDZFwAEABAEm30BQAAAQbDZFwAEABAKm30BQAAAQbDZFwAEABAKm30BQAAAQbDZFwAEABAEm30BQAAAobDZFwAEABAEm30BQAAAobDZFwAEABAEm30BQAAAQbDZFwAEABAKm30BQAAAQbDZFwAEABAKm30BQAAAQbDZFwAEABAEm30BQAAAobDZFwAEABAEm30BQAAAobDZFwAEABAEm30BQAAAQbDZFwAEABAKm30BQAAAQbDZFwAEABAKm30BAAEAQbDZFwAQABAEm30BAAEAobDZFwAQABAEm30BAAEAobDZFwAQABAEm30BAAEAQbDZFwAQABAKm30BAAEA1bdVLLV3dcbqJdnsCwAIAKjZbHun0h6n12OzLwAgAKCGnmw87u7ticMrsdkXABAAUHOP84W3ssONfQ02+wIAAgDq5OHX98/8/mwDX4DNvgCAAID6iWbe0RQ8PZCp/4+22RcAEADQAGvLD+ofADb7AgACABpjJbc0OjGWakvV58fZ7AsACABopN2dZ0txzlyo+U4Am30BAAEAsbA4m+t/+82aLgSy2RcAqJFfGgI4gGh2XqML89EfO3vt9j98/JnZPwBQC7/oPZc1CnAA6YHMh1cuVffPtNkXAKi1X7X39xoFOICtYmnrabl/eLAqf1q5WLr+6dTy/1784T9+MLYAQO3YAwAHt/LF0ma+8MHlyY6uzgP/ITb7AgD1ZAkQHFY0+x+dGBvKjhzg/7XZFwAQANCUogCIMmD/XwVEU/+7N+bd4B8AEADQxNIDmaHscLo/86IS2CqW1r6+v7b8wNQfABAAkBzdvT3tXZ0dr3fuPTO4XCxVdiqbG4Utq30AgIayCRhqIprrR7+MAwAQNx4EBgAAAgAAABAAAACAAAAAAAQAAAAgAAAAAAEAAAAIAAAAQAAAAAACAAAAEAAAAIAAAAAAAQAAAAgAAABAAAAAAAIAAAAQAAAAgAAAAAAEAAAAIAAAAAABAAAACAAAAEAAAACAAAAAAAQAAAAgAAAAAAEAAAAIAAAAQAAAAAACAAAAEAAAAIAAAAAABAAAACAAAABAAAAAAAIAAAAQAAAAgAAAAAAEAAAAIAAAAAABAAAACAAAAEAAAAAAAgAAABAAAAAgAAAAAAEAAAAIAAAAQAAAAAACAAAAEAAAAIAAAAAABAAAACAAAAAAAQAAAAgAAABAAAAAgAAAAAAEAAAAIAAAAAABAAAACAAAAEAAAAAAAgAAABAAAACAAAAAAAQAAAAgAAAAQAAAAAACAAAAEAAAAIAAAAAABAAAACAAAAAAAQAAAAgAAABAAAAAAAIAAAAQAAAAIAAAAAABAAAACAAAAEAAAAAAAgAAABAAAACAAAAAAAQAAAAgAAAAAAEAAAAIAAAAEAAAAIAAAAAABAAAACAAAAAAAQAAAAgAAABAAAAAAAIAAAAQAAAAgAAAAAAEAAAACABDAAAAAgAAABAAAACAAAAAAAQAAAAgAAAAAAEAAAAIAAAAQAAAAAACAAAAEAAAAIAAAAAAAQAAAAgAAABAAAAAAAIAAAAQAAAAgAAAAAAEAAAAIAAAAAABAAAACAAAAEAAAACAAAAAAAQAAAAgAAAAAAEAAAAIAAAAQAAAAAACAAAAEAAAAIAAAAAABAAAACAAAABAAAAAAAIAAAAQAAAAgAAAAAAEAAAAIAAAAAABAAAACAAAAEAAAAAAAgAAABAAAAAgAAAAAAEAAAAIAAAAQAAAAAACAAAAEAAAAIAAAAAABAAAACAAAAAAAQAAAAgAAABAAAAAgAAAAAAEAAAAIAAAAAABAAAACAAAAEAAAAAAAgAAABAAAACAAAAAAAQAAAAgAAAAQAAAAAACAAAAEAAAAIAAAAAABAAAACAAAAAAAQAAAAgAAABAAAAAAAIAAAAQAAAAIAAAAAABAAAACAAAAEAAAAAAAgAAABAAAACAAAAAAAQAAAAgAAAAAAEAAAAIAAAAEAAAAIAAAAAABAAAANCc/h9k9Hi1+eXOjwAAAABJRU5ErkJggg==" width="40" height="40" alt="">
+        EN Speech
+      </div>
+      <nav class="languages" aria-label="Language / Ngôn ngữ">
+        <a lang="en" hreflang="en" href="#en">English</a>
+        <a lang="vi" hreflang="vi" href="#vi">Tiếng Việt</a>
+      </nav>
     </div>
-</body>
+  </header>
+  <main>
+    <article lang="en" id="en">
+      <div class="banner">
+        <div class="wrap banner-inner">
+          <div class="intro">
+            <h1>Privacy Policy</h1>
+            <p>EN Speech for iOS saves practice records and voice samples on your device. Signing in uses online services, and automatic translation can send text to Google before you save it.</p>
+            <div class="date"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 15h2"/></svg><time datetime="2026-12-22">Last updated December 22, 2026</time></div>
+          </div>
+          <svg class="art" viewBox="0 0 340 194" fill="none" aria-hidden="true">
+          <circle cx="170" cy="97" r="96" stroke="currentColor" stroke-opacity=".17"/>
+          <circle cx="170" cy="97" r="79" stroke="currentColor" stroke-opacity=".32" stroke-dasharray="2 5"/>
+          <circle cx="170" cy="97" r="62" fill="currentColor" fill-opacity=".10"/>
+          <g stroke="currentColor" stroke-width="5.5" stroke-linecap="round">
+            <path opacity=".3" d="M5 94v6m11-13v20m11-40v60m11-45v30m11-25v20M291 91v12m11-26v40m11-54v68m11-46v24m11-15v6"/>
+            <path opacity=".65" d="M60 80v34m11-57v80m11-92v104m11-76v48m11-37v26M236 85v24m11-38v52m11-78v104m11-92v80m11-57v34"/>
+            <path d="M115 88v18M225 88v18"/>
+          </g>
+          <path d="M170 43c13 10 29 16 42 19v32c0 25-15 44-42 58-27-14-42-33-42-58V62c13-3 29-9 42-19Z" fill="var(--logo)"/>
+          <path d="m151 95 13 13 26-27" stroke="var(--mint)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        </div>
+      </div>
+      <div class="wrap layout">
+        <nav class="toc" aria-label="On this page">
+          <details open>
+            <summary>On this page <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <ol>
+                <li><a href="#en-records"><span aria-hidden="true">01</span>Text and scans</a></li>
+                <li><a href="#en-translation"><span aria-hidden="true">02</span>Automatic translation</a></li>
+                <li><a href="#en-voice"><span aria-hidden="true">03</span>Voice and audio</a></li>
+                <li><a href="#en-access"><span aria-hidden="true">04</span>Sign-in and guest access</a></li>
+                <li><a href="#en-storage"><span aria-hidden="true">05</span>Storage and sharing</a></li>
+                <li><a href="#en-controls"><span aria-hidden="true">06</span>Your choices and deletion</a></li>
+                <li><a href="#en-contact"><span aria-hidden="true">07</span>Contact and updates</a></li>
+            </ol>
+          </details>
+        </nav>
+        <div class="policy">
+          <section id="en-records">
+            <h2>Text, scans and practice records</h2>
+            <p>EN Speech uses text you type, paste or scan to generate speech, show pronunciation, translate passages and explain sentences. When you use the camera or choose a photo, the app recognizes text on your device.</p>
+            <p>Saving a record can keep the text, a copy of the scanned image, recognized text, translations and sentence analysis together. If auto-save is on, generating audio can save the record. You can change this in <strong>Settings</strong>.</p>
+            <p>The app remembers preferences such as your language, voice and playback settings. It also keeps local copies of pronunciation data and generated audio to speed up playback.</p>
+          </section>
 
+          <section id="en-translation">
+            <h2>When text goes to Google</h2>
+            <p>The editor starts translating automatically when you open or change text or select a different target language. Sentence analysis can also request translations for a passage or individual words.</p>
+            <p>If no saved or cached translation is available, EN Speech tries Apple’s on-device translation tools. If those tools are unavailable or fail, the app can send the text and language pair to Google Translate over HTTPS. Google also receives the connection’s IP address. This request contains no voice recording or source image.</p>
+            <p class="note"><strong>Even unsaved text can be sent.</strong> This also applies to words recognized in a photo and to guest sessions. Avoid entering or scanning sensitive information you do not want Google to process. Turning off auto-save does not turn off translation.</p>
+          </section>
+
+          <section id="en-voice">
+            <h2>Voice samples and generated audio</h2>
+            <p>In <strong>My voice</strong>, you can record a sample with the microphone or import a clip from an audio or video file you select. The app uses the sample on your device to play it back and generate speech that sounds like the sample. It does not use your voice to identify you or train a shared model.</p>
+            <p>EN Speech stores the sample and its label locally. <strong>TTS history</strong> stores generated audio with the source text, date and duration. The app does not upload these recordings for speech generation. If you export or share a file, the app or person you choose receives a separate copy.</p>
+          </section>
+
+          <section id="en-access">
+            <h2>Signing in or trying the app</h2>
+            <p>EN Speech uses your chosen provider to verify your sign-in, restore the session and show your profile in Settings. The app never receives your Apple or Google password.</p>
+            <ul>
+              <li><strong>Apple.</strong> The app receives an account identifier and requests your name and email. If you use Hide My Email, Apple supplies a relay address. Apple may share your details only once, so the app keeps a protected profile on the device for future sign-ins, even after you sign out.</li>
+              <li><strong>Google.</strong> The app uses your Google account identifier, name, email and profile picture URL when available. It loads the picture from Google. Google’s sign-in software manages your session and may process account or device identifiers, usage information and an IP address to provide, secure and improve sign-in. Google may estimate your general location from the IP address to prevent fraud. <a href="https://developers.google.com/identity/sign-in/ios/app-privacy">Google’s sign-in data disclosure</a> explains this processing.</li>
+              <li><strong>Guest.</strong> To measure your 10-day trial, the app stores a random identifier specific to this app, the start time and the last check time in the iOS Keychain. These entries can remain after the trial ends or you reinstall the app.</li>
+            </ul>
+            <p>EN Speech remembers your sign-in method on the device. The iOS Keychain protects session information, including the Apple account identifier or Google sign-in credentials.</p>
+          </section>
+
+          <section id="en-storage">
+            <h2>Where data is kept and shared</h2>
+            <p>EN Speech has no server that stores your practice library or syncs it between devices. <strong>Anyone who can open the app on the same device may see saved records, samples and history, even after you switch accounts.</strong> Some documents are also accessible in Files.</p>
+            <p>Local data stays until you delete it or the app clears temporary copies. The app excludes saved Apple profiles, voice sample files and generated voice history from device backups. Other data may be included in <a href="https://support.apple.com/en-us/108771">device backups</a> depending on your settings.</p>
+            <p>We do not sell personal data, display ads or track you across other companies’ apps and websites for advertising. We require service providers that process data on our behalf to protect it at least as carefully as this policy describes. The <a href="https://www.apple.com/legal/privacy/">Apple Privacy Policy</a> and <a href="https://policies.google.com/privacy?hl=en">Google Privacy Policy</a> describe how each company uses and retains data it receives through its services.</p>
+          </section>
+
+          <section id="en-controls">
+            <h2>How to manage or delete your data</h2>
+            <ul>
+              <li><strong>Records and scans.</strong> Review or edit a record in the app. Deleting it from the list also removes its attached scan. The original photo stays in your photo library.</li>
+              <li><strong>Voice and history.</strong> Delete samples in <strong>My voice</strong> and remove generated clips separately from <strong>TTS history</strong>. Deleting a sample leaves previously generated clips in place.</li>
+              <li><strong>Permissions.</strong> On your device, open Settings → Apps → EN Speech to turn off camera or microphone access. This stops future access and leaves existing files in place.</li>
+              <li><strong>Sign-in.</strong> Sign out in the app’s Settings to end the current session. To revoke access, manage <a href="https://support.apple.com/en-us/102571">Sign in with Apple</a> or <a href="https://support.google.com/accounts/answer/13533235?hl=en">your Google connections</a>. Neither action erases your saved library.</li>
+              <li><strong>Local app files.</strong> To remove remaining app files, including the cached Apple profile and pronunciation data, sign out and choose <a href="https://support.apple.com/en-us/108429">Delete App</a> in iOS. Offloading keeps documents and data. Keychain entries may persist. Manage exported files, backups and copies held by other services separately.</li>
+            </ul>
+          </section>
+
+          <section id="en-contact">
+            <h2>Privacy requests and updates</h2>
+            <p>For help accessing, correcting or deleting your data, or to withdraw consent, open the EN Speech page in the App Store and select <strong>App Support</strong>. We can guide you through managing files on your device, but we cannot access them remotely.</p>
+            <p>Describe the feature and the help you need. Please leave out passwords, recordings and screenshots containing personal information.</p>
+            <p>We will post changes to this policy here and update the date at the top of the page.</p>
+          </section>
+          <footer class="end">
+            <span>© 2026 EN Speech</span>
+            <a class="top" href="#en">Back to top <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+          </footer>
+        </div>
+      </div>
+    </article>
+
+    <article lang="vi" id="vi">
+      <div class="banner">
+        <div class="wrap banner-inner">
+          <div class="intro">
+            <h1>Chính sách quyền riêng tư</h1>
+            <p>EN Speech trên iOS lưu bản ghi luyện tập và mẫu giọng trên thiết bị của bạn. Ứng dụng cần kết nối mạng để đăng nhập. Tính năng dịch tự động có thể gửi văn bản tới Google ngay cả khi bạn chưa lưu.</p>
+            <div class="date"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 15h2"/></svg><time datetime="2026-12-22">Cập nhật ngày 22 tháng 12 năm 2026</time></div>
+          </div>
+          <svg class="art" viewBox="0 0 340 194" fill="none" aria-hidden="true">
+          <circle cx="170" cy="97" r="96" stroke="currentColor" stroke-opacity=".17"/>
+          <circle cx="170" cy="97" r="79" stroke="currentColor" stroke-opacity=".32" stroke-dasharray="2 5"/>
+          <circle cx="170" cy="97" r="62" fill="currentColor" fill-opacity=".10"/>
+          <g stroke="currentColor" stroke-width="5.5" stroke-linecap="round">
+            <path opacity=".3" d="M5 94v6m11-13v20m11-40v60m11-45v30m11-25v20M291 91v12m11-26v40m11-54v68m11-46v24m11-15v6"/>
+            <path opacity=".65" d="M60 80v34m11-57v80m11-92v104m11-76v48m11-37v26M236 85v24m11-38v52m11-78v104m11-92v80m11-57v34"/>
+            <path d="M115 88v18M225 88v18"/>
+          </g>
+          <path d="M170 43c13 10 29 16 42 19v32c0 25-15 44-42 58-27-14-42-33-42-58V62c13-3 29-9 42-19Z" fill="var(--logo)"/>
+          <path d="m151 95 13 13 26-27" stroke="var(--mint)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        </div>
+      </div>
+      <div class="wrap layout">
+        <nav class="toc" aria-label="Mục lục">
+          <details open>
+            <summary>Mục lục <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <ol>
+                <li><a href="#vi-records"><span aria-hidden="true">01</span>Văn bản và bản quét</a></li>
+                <li><a href="#vi-translation"><span aria-hidden="true">02</span>Dịch tự động</a></li>
+                <li><a href="#vi-voice"><span aria-hidden="true">03</span>Giọng nói và âm thanh</a></li>
+                <li><a href="#vi-access"><span aria-hidden="true">04</span>Đăng nhập và dùng thử</a></li>
+                <li><a href="#vi-storage"><span aria-hidden="true">05</span>Lưu trữ và chia sẻ</a></li>
+                <li><a href="#vi-controls"><span aria-hidden="true">06</span>Quản lý và xóa dữ liệu</a></li>
+                <li><a href="#vi-contact"><span aria-hidden="true">07</span>Liên hệ và cập nhật</a></li>
+            </ol>
+          </details>
+        </nav>
+        <div class="policy">
+          <section id="vi-records">
+            <h2>Văn bản, bản quét và bản ghi luyện tập</h2>
+            <p>EN Speech dùng văn bản bạn nhập, dán hoặc quét để tạo giọng đọc, hiển thị phiên âm, dịch và phân tích câu. Khi bạn chụp ảnh hoặc chọn ảnh từ thư viện, ứng dụng nhận dạng chữ ngay trên thiết bị.</p>
+            <p>Một bản ghi có thể chứa văn bản, bản sao của ảnh đã quét, phần chữ nhận dạng từ ảnh, bản dịch và kết quả phân tích câu. Nếu bạn bật tính năng tự động lưu, ứng dụng có thể lưu bản ghi sau khi tạo âm thanh. Bạn có thể thay đổi tùy chọn này trong <strong>Cài đặt</strong>.</p>
+            <p>Ứng dụng ghi nhớ ngôn ngữ, giọng đọc và các tùy chọn phát âm thanh. Để phát lại nhanh hơn, ứng dụng cũng lưu phiên âm và âm thanh đã tạo trên máy.</p>
+          </section>
+
+          <section id="vi-translation">
+            <h2>Khi nào văn bản được gửi tới Google?</h2>
+            <p>Trình soạn thảo tự động dịch khi bạn mở, chỉnh sửa văn bản hoặc đổi ngôn ngữ đích. Tính năng phân tích câu cũng có thể yêu cầu dịch cả đoạn hoặc từng từ.</p>
+            <p>EN Speech ưu tiên dùng bản dịch đã lưu hoặc có trong bộ nhớ đệm, sau đó thử các công cụ dịch của Apple trên thiết bị. Nếu các công cụ này không khả dụng hoặc gặp lỗi, ứng dụng có thể gửi văn bản, ngôn ngữ nguồn và ngôn ngữ đích tới Google Dịch qua HTTPS. Google cũng nhận được địa chỉ IP của kết nối. Yêu cầu dịch không chứa bản ghi âm hay ảnh gốc.</p>
+            <p class="note"><strong>Văn bản có thể được gửi trước khi bạn bấm lưu.</strong> Điều này cũng áp dụng cho văn bản lấy từ ảnh và cho người dùng ở chế độ khách. Hãy tránh nhập hoặc quét thông tin nhạy cảm mà bạn không muốn Google xử lý. Ngay cả khi bạn tắt tự động lưu, ứng dụng vẫn dịch tự động.</p>
+          </section>
+
+          <section id="vi-voice">
+            <h2>Mẫu giọng và âm thanh đã tạo</h2>
+            <p>Trong <strong>Giọng của tôi</strong>, bạn có thể thu mẫu giọng bằng micrô hoặc trích mẫu từ tệp âm thanh hoặc video đã chọn. Ứng dụng xử lý mẫu ngay trên thiết bị để phát lại và tạo giọng đọc tương tự. EN Speech không dùng giọng nói để xác định danh tính của bạn hay huấn luyện mô hình dùng chung.</p>
+            <p>Ứng dụng lưu mẫu giọng và tên mẫu trên máy. <strong>Lịch sử TTS</strong> lưu âm thanh đã tạo cùng văn bản gốc, thời điểm tạo và thời lượng. EN Speech không tải bản thu lên máy chủ để tạo giọng đọc. Khi bạn xuất hoặc chia sẻ tệp, ứng dụng hoặc người nhận do bạn chọn sẽ nhận một bản sao riêng.</p>
+          </section>
+
+          <section id="vi-access">
+            <h2>Đăng nhập và dùng thử</h2>
+            <p>EN Speech sử dụng dịch vụ bạn chọn để xác thực, khôi phục phiên đăng nhập và hiển thị hồ sơ trong Cài đặt. Ứng dụng không nhận mật khẩu Apple hay Google của bạn.</p>
+            <ul>
+              <li><strong>Apple.</strong> Ứng dụng nhận mã định danh tài khoản và xin phép nhận họ tên cùng địa chỉ email của bạn. Nếu bạn chọn Ẩn địa chỉ email, Apple cung cấp một địa chỉ chuyển tiếp. Apple có thể chỉ cung cấp họ tên và email ở lần đăng nhập đầu tiên. Ứng dụng lưu các thông tin này trong tệp được bảo vệ trên máy và giữ lại sau khi bạn đăng xuất để hiển thị hồ sơ lần sau.</li>
+              <li><strong>Google.</strong> Ứng dụng sử dụng mã tài khoản, tên, email và đường dẫn ảnh đại diện nếu có. Ảnh được tải từ Google. Công cụ đăng nhập của Google có thể xử lý mã tài khoản hoặc thiết bị, thông tin sử dụng và địa chỉ IP để duy trì, bảo vệ và cải thiện dịch vụ. Google có thể ước tính vị trí gần đúng từ địa chỉ IP để phòng chống gian lận. Xem <a href="https://developers.google.com/identity/sign-in/ios/app-privacy?hl=vi">thông tin Google công bố về dữ liệu đăng nhập</a>.</li>
+              <li><strong>Khách.</strong> Để tính thời gian dùng thử 10 ngày, ứng dụng lưu một mã ngẫu nhiên dành riêng cho EN Speech, thời điểm bắt đầu và lần kiểm tra gần nhất trong Chuỗi khóa iOS (Keychain). Các thông tin này có thể vẫn còn sau khi hết hạn dùng thử hoặc khi bạn cài lại ứng dụng.</li>
+            </ul>
+            <p>EN Speech ghi nhớ phương thức đăng nhập trên thiết bị. Chuỗi khóa iOS bảo vệ thông tin phiên đăng nhập, bao gồm mã tài khoản Apple hoặc thông tin xác thực của Google.</p>
+          </section>
+
+          <section id="vi-storage">
+            <h2>Dữ liệu được lưu và chia sẻ ở đâu?</h2>
+            <p>EN Speech không có máy chủ lưu thư viện luyện tập hay đồng bộ thư viện giữa các thiết bị. <strong>Người khác có thể xem bản ghi, mẫu giọng và lịch sử đã lưu nếu họ mở được ứng dụng trên cùng thiết bị, kể cả sau khi bạn đổi tài khoản.</strong> Một số tài liệu cũng có thể mở được trong ứng dụng Tệp.</p>
+            <p>Dữ liệu trên máy được giữ cho đến khi bạn xóa hoặc ứng dụng dọn các bản sao tạm thời. Ứng dụng không sao lưu hồ sơ Apple, tệp mẫu giọng và lịch sử tạo giọng đọc vào bản sao lưu thiết bị. Các dữ liệu khác có thể nằm trong <a href="https://support.apple.com/vi-vn/108771">bản sao lưu thiết bị</a> tùy theo cài đặt của bạn.</p>
+            <p>EN Speech không bán dữ liệu cá nhân và không hiển thị quảng cáo. Chúng tôi không theo dõi bạn trên ứng dụng hay trang web của công ty khác để phục vụ quảng cáo. Chúng tôi yêu cầu các bên xử lý dữ liệu thay mặt EN Speech áp dụng mức bảo vệ ít nhất tương đương với chính sách này. Bạn có thể xem cách <a href="https://www.apple.com/legal/privacy/">Apple</a> và <a href="https://policies.google.com/privacy?hl=vi">Google</a> sử dụng và lưu giữ dữ liệu mà mỗi bên nhận được qua dịch vụ của họ.</p>
+          </section>
+
+          <section id="vi-controls">
+            <h2>Cách quản lý và xóa dữ liệu</h2>
+            <ul>
+              <li><strong>Bản ghi và bản quét.</strong> Bạn có thể xem hoặc sửa bản ghi trong ứng dụng. Khi bạn xóa bản ghi khỏi danh sách, ứng dụng cũng xóa bản quét đính kèm. Ảnh gốc vẫn còn trong thư viện ảnh.</li>
+              <li><strong>Giọng nói và lịch sử.</strong> Khi bạn xóa mẫu trong <strong>Giọng của tôi</strong>, các đoạn âm thanh đã tạo vẫn còn. Bạn có thể xóa riêng từng đoạn trong <strong>Lịch sử TTS</strong>.</li>
+              <li><strong>Quyền truy cập.</strong> Trên thiết bị, vào Cài đặt → Ứng dụng → EN Speech để tắt quyền dùng camera hoặc micrô. Thao tác này ngăn ứng dụng truy cập về sau và vẫn giữ các tệp hiện có.</li>
+              <li><strong>Đăng nhập.</strong> Chọn Đăng xuất trong Cài đặt của ứng dụng để kết thúc phiên. Để thu hồi quyền truy cập, hãy quản lý <a href="https://support.apple.com/vi-vn/102571">Đăng nhập bằng Apple</a> hoặc <a href="https://support.google.com/accounts/answer/13533235?hl=vi">các liên kết trong Tài khoản Google</a>. Cả hai thao tác đều giữ lại thư viện trên máy.</li>
+              <li><strong>Tệp còn lại trên máy.</strong> Để xóa các tệp còn lại của ứng dụng, bao gồm hồ sơ Apple đã lưu và dữ liệu phiên âm, hãy đăng xuất rồi chọn <a href="https://support.apple.com/vi-vn/108429">Xóa ứng dụng</a> trên iOS. Tùy chọn Gỡ bỏ ứng dụng vẫn giữ tài liệu và dữ liệu. Một số mục trong Chuỗi khóa có thể vẫn còn. Bạn cần quản lý riêng các tệp đã xuất, bản sao lưu và bản sao do dịch vụ khác lưu giữ.</li>
+            </ul>
+          </section>
+
+          <section id="vi-contact">
+            <h2>Yêu cầu về quyền riêng tư và cập nhật</h2>
+            <p>Để được hỗ trợ xem, sửa, xóa dữ liệu hoặc rút lại sự đồng ý, hãy mở trang EN Speech trên App Store và chọn <strong>Hỗ trợ ứng dụng</strong>. Chúng tôi có thể hướng dẫn bạn quản lý tệp trên máy nhưng không thể truy cập các tệp đó từ xa.</p>
+            <p>Bạn chỉ cần mô tả tính năng và vấn đề cần hỗ trợ. Vui lòng không gửi mật khẩu, bản ghi âm hoặc ảnh chụp màn hình có thông tin cá nhân.</p>
+            <p>Khi chính sách thay đổi, chúng tôi sẽ đăng bản mới tại đây và cập nhật ngày ở đầu trang.</p>
+          </section>
+          <footer class="end">
+            <span>© 2026 EN Speech</span>
+            <a class="top" href="#vi">Về đầu trang <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+          </footer>
+        </div>
+      </div>
+    </article>
+  </main>
+  <script>
+    const languages = document.querySelectorAll('.languages a');
+    const smallScreen = matchMedia('(max-width: 860px)');
+    const header = document.querySelector('header');
+    let sections = [];
+    let currentLink;
+
+    function updateContents() {
+      const edge = header.offsetHeight + 32;
+      let visible = sections[0];
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top > edge) break;
+        visible = section;
+      }
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+        visible = sections[sections.length - 1];
+      }
+      const link = document.querySelector('.toc a[href="#' + visible.id + '"]');
+      if (link === currentLink) return;
+      if (currentLink) currentLink.removeAttribute('aria-current');
+      currentLink = link;
+      link.setAttribute('aria-current', 'location');
+      for (const language of languages) {
+        language.setAttribute('href', '#' + language.lang + (visible === sections[0] ? '' : visible.id.slice(2)));
+      }
+    }
+
+    function showLanguage() {
+      const lang = pageLanguage();
+      const changed = document.documentElement.lang !== lang;
+      document.documentElement.lang = lang;
+      const article = document.getElementById(lang);
+      document.title = article.querySelector('h1').textContent + ' · EN Speech';
+      sections = article.querySelectorAll('section');
+      for (const language of languages) {
+        if (language.lang === lang) language.setAttribute('aria-current', 'true');
+        else language.removeAttribute('aria-current');
+      }
+      if (changed) {
+        const target = document.getElementById(location.hash.slice(1));
+        (target || article).scrollIntoView();
+      }
+      updateContents();
+    }
+
+    function sizeMenu() {
+      for (const menu of document.querySelectorAll('.toc details')) menu.open = !smallScreen.matches;
+    }
+    sizeMenu();
+    showLanguage();
+    smallScreen.addEventListener('change', sizeMenu);
+    window.addEventListener('hashchange', showLanguage);
+    window.addEventListener('scroll', updateContents, { passive: true });
+    window.addEventListener('resize', updateContents);
+  </script>
+</body>
 </html>
